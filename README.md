@@ -47,6 +47,19 @@ El código está en `app/src/main/java/com/petsalud/app`:
 | `ui/` y `navegacion/` | Tema, componentes, pantallas y ViewModels |
 | `avisos/` y `widget/` | Notificaciones y widget |
 
+## ¿Por qué no está `google-services.json`?
+
+Este repositorio es público y ese archivo conecta la app con el proyecto de Firebase del equipo: la cuota del
+asistente con IA, la base de datos y la autenticación. Sin él, la app funciona en modo local: los datos se guardan
+en el teléfono, la cuenta aparece como no disponible y el QR del carnet lleva un resumen en texto. Para activar esas
+funciones:
+
+1. Crea un proyecto en Firebase y agrega una app Android con el paquete `com.petsalud.app`.
+2. Descarga su `google-services.json` y colócalo en `app/`.
+3. Activa los servicios que quieras usar siguiendo [`firebase/LEEME.md`](firebase/LEEME.md).
+
+El equipo también puede compartir su archivo en privado.
+
 ## Pruebas
 
 ```
