@@ -107,6 +107,9 @@ son orientativas y deben confirmarse con él.
 
 ## Autores
 
+- Torres Espinosa Ingrid Joselyn
+- Villagómez Pérez Emiliano
+
 Proyecto de Programación Móvil, IPN UPIICSA.
 
 ## Documentación
