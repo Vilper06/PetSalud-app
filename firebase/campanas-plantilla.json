@@ -1,0 +1,20 @@
+{
+  "_aviso": "Formato vacío para dar de alta una campaña en la colección 'campanas' de Firestore (id del documento = clave). Llena todos los campos con datos de una fuente real; pon verificada=true solo si es oficial. Un documento incompleto se ignora. Sube actualizadoEn cuando cambies algo. Si usas el id de un punto del archivo de la app, tu versión lo reemplaza.",
+  "campanas": {
+    "id-de-la-campana": {
+      "nombre": "",
+      "especies": ["PERRO", "GATO"],
+      "inicio": "AAAA-MM-DD",
+      "fin": "AAAA-MM-DD",
+      "horario": "",
+      "direccion": "",
+      "lat": 0,
+      "lng": 0,
+      "requisitos": "",
+      "responsable": "",
+      "fuente": "",
+      "verificada": false,
+      "actualizadoEn": 1
+    }
+  }
+}

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Huella de PetSalud sobre una galleta de 8 puntas (dentro de la zona segura de 66 dp). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <group android:translateX="25.2" android:translateY="25.2" android:scaleX="2.4" android:scaleY="2.4">
+        <path android:fillColor="#FFFFFF" android:pathData="M12,13.5c-2.5,0 -5,2.2 -5,4.3c0,1.7 1.4,2.7 2.9,2.7c0.8,0 1.4,-0.3 2.1,-0.3s1.3,0.3 2.1,0.3c1.5,0 2.9,-1 2.9,-2.7C17,15.7 14.5,13.5 12,13.5z" />
+        <path android:fillColor="#FE854F" android:pathData="M5.5,11.5m-2,0a2,2.4 0,1 1,4 0a2,2.4 0,1 1,-4 0" />
+        <path android:fillColor="#FE854F" android:pathData="M9.3,7m-2,0a2,2.6 0,1 1,4 0a2,2.6 0,1 1,-4 0" />
+        <path android:fillColor="#FE854F" android:pathData="M14.7,7m-2,0a2,2.6 0,1 1,4 0a2,2.6 0,1 1,-4 0" />
+        <path android:fillColor="#FE854F" android:pathData="M18.5,11.5m-2,0a2,2.4 0,1 1,4 0a2,2.4 0,1 1,-4 0" />
+    </group>
+</vector>

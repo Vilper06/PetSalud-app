@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Carpeta temporal donde la cámara deja la foto antes de que la app la reduzca y la guarde. -->
+<paths>
+    <cache-path name="fotos_tmp" path="fotos_tmp/" />
+    <!-- Carnets que se comparten (PDF e imagen) desde la hoja de compartir del sistema. -->
+    <cache-path name="carnets" path="carnets/" />
+</paths>

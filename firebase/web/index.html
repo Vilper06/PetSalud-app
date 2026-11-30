@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Carnet de vacunación · PetSalud</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/estilo.css">
+</head>
+<body>
+  <header class="encabezado">
+    <span class="marca">PetSalud</span>
+    <button id="descargar" class="boton" type="button" hidden>Descargar PDF</button>
+  </header>
+
+  <main id="carnet" class="carnet" aria-live="polite">
+    <p class="estado">Cargando el carnet…</p>
+  </main>
+
+  <!-- La configuración del proyecto va en config.js, copiada de config.ejemplo.js (ver LEEME.md). -->
+  <script src="/config.js"></script>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

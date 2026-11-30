@@ -1,0 +1,26 @@
+# Compilación y herramientas
+build/
+.gradle/
+.kotlin/
+.idea/
+*.iml
+captures/
+.externalNativeBuild/
+.cxx/
+.DS_Store
+
+# Configuración local y datos del proyecto Firebase propio (no se publican)
+local.properties
+app/google-services.json
+firebase/web/config.js
+.firebase/
+.firebaserc
+firebase-debug.log
+firestore-debug.log
+.env
+
+# Firmas y binarios
+*.jks
+*.keystore
+*.apk
+*.aab

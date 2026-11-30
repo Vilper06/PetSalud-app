@@ -1,0 +1,73 @@
+{
+  "_aviso": "Solo entran puntos de vacunación gratuita dichos en una página oficial. Al llegar la fecha 'fin' dejan de mostrarse hasta volver a verificarlos. Coordenadas de OpenStreetMap (ODbL).",
+  "verificadoEl": "2026-11-29",
+  "campanas": [
+    {
+      "id": "cdmx-hospital-veterinario",
+      "nombre": "Antirrábica gratuita · Hospital Veterinario de la CDMX",
+      "especies": [
+        "PERRO",
+        "GATO"
+      ],
+      "inicio": "2026-01-01",
+      "fin": "2027-12-31",
+      "horario": "Lun–vie 6:00–19:00; sáb y dom 8:00–16:00",
+      "direccion": "Calle Carlos L. Grácida s/n, Av. Genaro Estrada 200, Santa Cruz Meyehualco, Iztapalapa, 09290 CDMX",
+      "lat": 19.3610001,
+      "lng": -99.0486836,
+      "requisitos": "La vacuna antirrábica es gratuita (los demás servicios cuestan). Cupo en persona. Tutor mayor de edad con identificación; perros con correa y gatos en transportadora. Datos revisados el 29/11/2026; confirma antes de ir.",
+      "responsable": "Agencia de Atención Animal (AGATAN), Gobierno de la CDMX",
+      "fuente": "https://www.agatan.cdmx.gob.mx/hospital-veterinario-de-la-cdmx",
+      "verificada": true,
+      "actualizadoEn": 1795910400000,
+      "verificadoEl": "2026-11-29",
+      "coordenadas": "Nominatim (OpenStreetMap), por el nombre del hospital; coordenadas no oficiales."
+    },
+    {
+      "id": "cdmx-atencion-canina-luis-pasteur",
+      "nombre": "Antirrábica gratuita · Centro de Atención Canina Luis Pasteur",
+      "especies": [
+        "PERRO",
+        "GATO"
+      ],
+      "inicio": "2026-01-01",
+      "fin": "2027-12-31",
+      "horario": "Todos los días del año; la fuente no publica la hora",
+      "direccion": "Avenida 510 núm. 1510, Pueblo de San Juan de Aragón, Gustavo A. Madero, CDMX",
+      "lat": 19.4645379,
+      "lng": -99.0782018,
+      "requisitos": "Servicios gratuitos según nota oficial de 2022. Datos revisados el 29/11/2026; confirma antes de ir.",
+      "responsable": "Secretaría de Salud de la CDMX",
+      "fuente": "https://jefaturadegobierno.cdmx.gob.mx/comunicacion/nota/aplica-sedesa-mas-de-3-mil-262-vacunas-antirrabicas-perros-y-gatos-en-2022",
+      "verificada": true,
+      "actualizadoEn": 1795910400000,
+      "verificadoEl": "2026-11-29",
+      "coordenadas": "Nominatim (OpenStreetMap), por el nombre del centro; coordenadas no oficiales."
+    },
+    {
+      "id": "cdmx-clinica-venustiano-carranza",
+      "nombre": "Antirrábica gratuita · Clínica Veterinaria Venustiano Carranza",
+      "especies": [
+        "PERRO",
+        "GATO"
+      ],
+      "inicio": "2026-01-01",
+      "fin": "2027-12-31",
+      "horario": null,
+      "direccion": "Artilleros s/n, Col. 7 de Julio, Venustiano Carranza, CDMX · Tel. 55 5522 1734",
+      "lat": 19.4306038,
+      "lng": -99.1136374,
+      "requisitos": "Campaña permanente de vacunación antirrábica gratuita. La página oficial es antigua (2015) y no publica horario. Datos revisados el 29/11/2026; confirma antes de ir.",
+      "responsable": "Alcaldía Venustiano Carranza",
+      "fuente": "https://www.vcarranza.cdmx.gob.mx/veterinaria/acerca.html",
+      "verificada": true,
+      "actualizadoEn": 1795910400000,
+      "verificadoEl": "2026-11-29",
+      "coordenadas": "Nominatim (OpenStreetMap), por la calle y colonia (sin número): ubicación aproximada.",
+      "otrasFuentes": [
+        "https://www.vcarranza.cdmx.gob.mx/veterinaria/servicios.html",
+        "https://www.vcarranza.cdmx.gob.mx/veterinaria/contacto.html"
+      ]
+    }
+  ]
+}

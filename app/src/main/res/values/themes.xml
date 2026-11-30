@@ -1,0 +1,12 @@
+<resources>
+    <!-- Pantalla de arranque (SplashScreen API): el ícono sobre el azul de la marca. -->
+    <style name="Theme.PetSalud" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">#335ACF</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_launcher_foreground</item>
+        <item name="postSplashScreenTheme">@style/Theme.PetSalud.App</item>
+    </style>
+    <!-- Mismo fondo que "surface" para que no haya destello. -->
+    <style name="Theme.PetSalud.App" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">#F8F9FF</item>
+    </style>
+</resources>

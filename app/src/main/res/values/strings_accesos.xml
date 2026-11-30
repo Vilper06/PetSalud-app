@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Textos de los accesos directos y del widget. -->
+<resources>
+    <string name="atajo_registrar_vacuna">Registrar vacuna</string>
+    <string name="atajo_mostrar_qr">Mostrar QR</string>
+    <string name="widget_proxima_descripcion">Muestra la próxima vacuna de tus mascotas. Toca para abrir su cartilla.</string>
+</resources>

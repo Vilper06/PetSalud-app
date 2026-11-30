@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Accesos directos estáticos (mantener pulsado el ícono). Abren MainActivity con el destino en el extra "destino". -->
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:shortcutId="registrar_vacuna"
+        android:enabled="true"
+        android:icon="@mipmap/ic_launcher"
+        android:shortcutShortLabel="@string/atajo_registrar_vacuna"
+        android:shortcutLongLabel="@string/atajo_registrar_vacuna">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="com.petsalud.app"
+            android:targetClass="com.petsalud.app.MainActivity">
+            <extra android:name="destino" android:value="registrar_vacuna" />
+        </intent>
+    </shortcut>
+    <shortcut
+        android:shortcutId="mostrar_qr"
+        android:enabled="true"
+        android:icon="@mipmap/ic_launcher"
+        android:shortcutShortLabel="@string/atajo_mostrar_qr"
+        android:shortcutLongLabel="@string/atajo_mostrar_qr">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="com.petsalud.app"
+            android:targetClass="com.petsalud.app.MainActivity">
+            <extra android:name="destino" android:value="mostrar_qr" />
+        </intent>
+    </shortcut>
+</shortcuts>

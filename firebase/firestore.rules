@@ -1,0 +1,126 @@
+rules_version = '2';
+
+// Pega este contenido en Firebase Console > Firestore Database > Reglas > Publicar.
+// (O despliégalo con: firebase deploy --only firestore:rules, desde la carpeta firebase/.)
+// Todo lo que no aparece aquí queda denegado.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Texto opcional con tope de largo: ausente, nulo o cadena de hasta `maximo` caracteres.
+    function textoOpcional(datos, campo, maximo) {
+      return datos.get(campo, null) == null || (datos[campo] is string && datos[campo].size() <= maximo);
+    }
+    function enteroOpcional(datos, campo) {
+      return datos.get(campo, null) == null || datos[campo] is int;
+    }
+    function numeroOpcional(datos, campo) {
+      return datos.get(campo, null) == null || datos[campo] is number;
+    }
+    function booleanoOpcional(datos, campo) {
+      return datos.get(campo, null) == null || datos[campo] is bool;
+    }
+    function esDueno(uid) {
+      return request.auth != null && request.auth.uid == uid;
+    }
+
+    // Cada usuario solo puede leer y escribir sus propios datos, y solo en estas dos colecciones.
+    function mascotaValida(d) {
+      return d.keys().hasOnly(['nombre', 'especie', 'sexo', 'nacimientoDia', 'nacimientoAproximado', 'pesoKg', 'raza',
+          'notas', 'microchip', 'esterilizada', 'recordatorios', 'actualizadoEn', 'eliminada'])
+        && d.nombre is string && d.nombre.size() <= 60
+        && d.especie in ['PERRO', 'GATO']
+        && d.sexo in ['HEMBRA', 'MACHO']
+        && d.nacimientoDia is int
+        && booleanoOpcional(d, 'nacimientoAproximado')
+        && numeroOpcional(d, 'pesoKg')
+        && textoOpcional(d, 'raza', 80)
+        && textoOpcional(d, 'notas', 1000)
+        && textoOpcional(d, 'microchip', 40)
+        && booleanoOpcional(d, 'esterilizada')
+        && booleanoOpcional(d, 'recordatorios')
+        && enteroOpcional(d, 'actualizadoEn')
+        && booleanoOpcional(d, 'eliminada');
+    }
+    function aplicacionValida(d) {
+      return d.keys().hasOnly(['mascotaId', 'vacunaId', 'fechaDia', 'dosis', 'lote', 'clinica', 'observaciones',
+          'creadaEn', 'corregidaEn', 'actualizadoEn'])
+        && d.mascotaId is string && d.mascotaId.size() <= 64
+        && d.vacunaId is string && d.vacunaId.size() <= 64
+        && d.fechaDia is int
+        && enteroOpcional(d, 'dosis')
+        && textoOpcional(d, 'lote', 60)
+        && textoOpcional(d, 'clinica', 200)
+        && textoOpcional(d, 'observaciones', 1000)
+        && enteroOpcional(d, 'creadaEn')
+        && enteroOpcional(d, 'corregidaEn')
+        && enteroOpcional(d, 'actualizadoEn');
+    }
+    match /usuarios/{uid}/mascotas/{id} {
+      allow read, delete: if esDueno(uid);
+      allow create, update: if esDueno(uid) && id.size() <= 64 && mascotaValida(request.resource.data);
+    }
+    match /usuarios/{uid}/vacunas_aplicadas/{id} {
+      allow read, delete: if esDueno(uid);
+      allow create, update: if esDueno(uid) && id.size() <= 64 && aplicacionValida(request.resource.data);
+    }
+
+    // Campañas: información pública, visible sin cuenta. Nadie escribe desde la app; se dan de alta
+    // en la consola (la consola no pasa por estas reglas). No pongas datos personales aquí.
+    match /campanas/{campanaId} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    // Carnets publicados (QR → página web). Cualquiera puede LEER un carnet si conoce su id (que es largo y
+    // aleatorio); nadie puede LISTARLOS. Solo quien lo creó puede borrarlo; no se editan.
+    function mascotaDeCarnetValida(m) {
+      return m.keys().hasOnly(['nombre', 'especie', 'sexo', 'raza', 'nacimiento', 'nacimientoAproximado', 'pesoKg',
+          'microchip', 'esterilizada'])
+        && m.nombre is string && m.nombre.size() <= 60
+        && textoOpcional(m, 'especie', 10)
+        && textoOpcional(m, 'sexo', 10)
+        && textoOpcional(m, 'raza', 80)
+        && enteroOpcional(m, 'nacimiento')
+        && booleanoOpcional(m, 'nacimientoAproximado')
+        && numeroOpcional(m, 'pesoKg')
+        && textoOpcional(m, 'microchip', 40)
+        && booleanoOpcional(m, 'esterilizada');
+    }
+    function duenoValido(d) {
+      return d.keys().hasOnly(['nombre', 'telefono', 'correo'])
+        && textoOpcional(d, 'nombre', 80)
+        && textoOpcional(d, 'telefono', 40)
+        && textoOpcional(d, 'correo', 254);
+    }
+    match /carnets/{carnetId} {
+      // Un carnet vencido deja de poder leerse (si no existe, la página lo dice).
+      allow get: if resource == null || resource.data.caduca > request.time;
+      allow list: if false;
+      allow create: if request.auth != null
+        && carnetId.matches('^[A-Za-z0-9_-]{22,64}$')
+        && request.resource.data.keys().hasAll(['version', 'mascota', 'filas', 'emitido', 'fuente', 'creadoPor', 'caduca'])
+        && request.resource.data.keys().hasOnly(['version', 'mascota', 'dueno', 'filas', 'aplicadas', 'total',
+            'pendientes', 'emitido', 'fuente', 'creadoPor', 'caduca'])
+        && request.resource.data.creadoPor == request.auth.uid
+        && request.resource.data.version == 1
+        && request.resource.data.caduca is timestamp
+        && request.resource.data.caduca > request.time
+        && request.resource.data.caduca < request.time + duration.value(31, 'd')
+        && request.resource.data.mascota is map
+        && mascotaDeCarnetValida(request.resource.data.mascota)
+        // Las reglas no pueden recorrer la lista: se limita el número de filas (Firestore ya topa el documento en 1 MB).
+        && request.resource.data.filas is list
+        && request.resource.data.filas.size() <= 200
+        && enteroOpcional(request.resource.data, 'aplicadas')
+        && enteroOpcional(request.resource.data, 'total')
+        && enteroOpcional(request.resource.data, 'pendientes')
+        && request.resource.data.emitido is int
+        && request.resource.data.fuente is string
+        && request.resource.data.fuente.size() <= 200
+        && (!('dueno' in request.resource.data)
+            || (request.resource.data.dueno is map && duenoValido(request.resource.data.dueno)));
+      allow update: if false;
+      allow delete: if request.auth != null && resource.data.creadoPor == request.auth.uid;
+    }
+  }
+}
